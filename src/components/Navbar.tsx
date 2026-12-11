@@ -97,8 +97,21 @@ export function Navbar({ connected }: { connected: boolean }) {
     return () => window.removeEventListener('resize', handleResize);
   }, [activeIndex]);
 
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 8);
+    }
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/85 backdrop-blur-xl dark:border-zinc-800/80 dark:bg-zinc-950/85">
+    <header
+      data-scrolled={scrolled}
+      className="glass-header sticky top-0 z-40"
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
         {/* Brand Lockup */}
         <Link
@@ -122,7 +135,7 @@ export function Navbar({ connected }: { connected: boolean }) {
         <nav
           ref={navRef}
           aria-label="Primary navigation"
-          className="relative flex items-center gap-1 rounded-full border border-zinc-200 bg-zinc-100/90 p-1 shadow-inner dark:border-zinc-800 dark:bg-zinc-900/90"
+          className="relative flex items-center gap-1 rounded-full border border-white/50 bg-white/30 p-1 shadow-inner shadow-zinc-900/5 backdrop-blur-md dark:border-white/10 dark:bg-white/5"
         >
           {indicator && (
             <span

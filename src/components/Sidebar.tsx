@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
+import { useScrolled } from './TopBar';
 import { Users } from 'lucide-react';
 import type { Member } from '@/lib/session';
 
@@ -181,6 +182,7 @@ function SidebarContent({
 
 export function Sidebar({ connected, member }: { connected: boolean; member: Member }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const scrolled = useScrolled();
 
   return (
     <>
@@ -190,7 +192,10 @@ export function Sidebar({ connected, member }: { connected: boolean; member: Mem
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-zinc-200/80 bg-white/85 px-4 py-3 backdrop-blur-xl lg:hidden dark:border-zinc-800/80 dark:bg-zinc-950/85">
+      <header
+        data-scrolled={scrolled}
+        className="glass-header sticky top-0 z-40 flex items-center justify-between px-4 py-3 lg:hidden"
+      >
         <Link href="/" className="flex items-center gap-2.5">
           <AutoCloserLogo />
           <span className="text-sm font-bold tracking-tight text-zinc-900 dark:text-white">
